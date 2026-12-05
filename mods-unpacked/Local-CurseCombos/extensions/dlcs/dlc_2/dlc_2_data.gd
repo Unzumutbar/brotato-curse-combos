@@ -1,6 +1,6 @@
 extends "res://dlcs/dlc_2/dlc_2_data.gd"
 
-# Curse Combos: mechanising a cursed weapon.
+# Curse Combos: mechanizing a cursed weapon.
 # apply_meca_power rebuilds the weapon's stats (and structure effects) from the plain base weapon, which
 # would throw the curse bonus away. The curse is put back on top, with the weapon's curse strength
 # (curse_factor, the same value vanilla uses when it combines cursed weapons). Because the rebuild always

@@ -1,8 +1,8 @@
 {
 	"name": "CurseCombos",
 	"namespace": "Local",
-	"version_number": "1.1.0",
-	"description": "Lets items be cursed and mutated, weapons be cursed and mechanised, and (optional) weapons be cursed, mechanised and mutated at once.",
+	"version_number": "1.2.1",
+	"description": "Lets cursed items be mutated, cursed weapons become Mecha, and (optional) cursed Mecha weapons be mutated.",
 	"website_url": "https://github.com/Unzumutbar/brotato-curse-combos",
 	"dependencies": [],
 	"extra": {

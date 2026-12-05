@@ -1,0 +1,27 @@
+Brotato keeps its three item modifiers apart: a cursed item can't be mutated or turned Mecha, and a mutated or Mecha item can't be cursed. [b]Curse Combos[/b] lets them stack.
+
+[h2]Combinations[/h2]
+[list]
+[*][b]Cursed + Mutated[/b] items (on by default)
+[*][b]Cursed + Mecha[/b] weapons (on by default)
+[*][b]Cursed + Mecha + Mutated[/b] weapons: mutation can also pick cursed Mecha weapons (optional)
+[*]The shop can offer cursed Mecha weapons directly (optional)
+[/list]
+
+[h2]Kept intact[/h2]
+[list]
+[*]Combining weapons keeps both the curse and the Mecha upgrades (meca power, parts, modules).
+[*]Mechanizing a cursed weapon keeps its curse bonus.
+[*]Cursing a Mecha weapon doesn't inflate the meca parts you get back when you dismantle it.
+[*]Better-tier mutation of a cursed item gives a cursed item.
+[*]Gear with several modifiers shows one frame per modifier in the inventory.
+[/list]
+Changes apply to new curses, mutations and upgrades; existing gear keeps what it has.
+
+[h2]Settings[/h2]
+With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3598984651]ModOptions[/url]: Options → Mods → Curse Combos. Without it, the defaults above apply.
+
+Requires the [b]Abyssal Terrors[/b] and [b]Primal Dread[/b] DLCs.
+Languages: English, Deutsch, 简体中文, 繁體中文, 日本語.
+
+Source, issues and translations: [url=https://github.com/Unzumutbar/brotato-curse-combos]github.com/Unzumutbar/brotato-curse-combos[/url]

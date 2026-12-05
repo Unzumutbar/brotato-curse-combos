@@ -1,7 +1,7 @@
 extends "res://items/global/inventory_element.gd"
 
 # Curse Combos: vanilla shows a single flavour frame (curse wins). Gear with several flavours shows one frame
-# per flavour, nested: curse outside, then mechanised, then mutated.
+# per flavour, nested: curse outside, then Mecha, then mutated.
 
 const CCM_INNER_FRAME_SCALE: = 0.84
 

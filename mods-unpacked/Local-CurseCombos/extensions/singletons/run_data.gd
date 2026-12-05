@@ -23,7 +23,7 @@ func _get_better_tier_mutation(item: ItemParentData, player_index: int, dlc_data
 
 
 # What mutation can hit: the player's mutable items plus, with the triple option, weapons that are cursed and
-# mechanised. (Hooked here and not in PlayerRunData: RunData creates its players with the unextended class.)
+# Mecha. (Hooked here and not in PlayerRunData: RunData creates its players with the unextended class.)
 func ccm_get_mutation_pool(player_index: int) -> Array:
 	var pool: Array = players_data[player_index].get_list_of_items_that_can_get_mutated()
 	pool.append_array(_ccm_get_mutable_weapons(player_index))

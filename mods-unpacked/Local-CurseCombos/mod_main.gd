@@ -2,14 +2,14 @@ extends Node
 
 # Curse Combos
 #
-# Vanilla Brotato keeps the three item flavours apart: a cursed item can't be mutated or mechanised, and a
-# mutated or mechanised item can't be cursed. This mod lifts that:
+# Vanilla Brotato keeps the three item flavours apart: a cursed item can't be mutated or turned Mecha, and a
+# mutated or Mecha item can't be cursed. This mod lifts that:
 #   - Cursed + Mutated   (non-weapon items; mutation only ever targets items)
-#   - Cursed + Mechanised (weapons; mechanising only ever targets weapons)
-#   - optional: Cursed + Mechanised + Mutated (weapons; mutation may then also pick cursed mechanised weapons)
+#   - Cursed + Mecha (weapons; only weapons can become Mecha)
+#   - optional: Cursed + Mecha + Mutated (weapons; mutation may then also pick cursed Mecha weapons)
 #
 # It also keeps the combinations intact where the game would lose one of them (combining weapons,
-# mechanising a cursed weapon, cursing a mechanised weapon, better-tier mutations).
+# mechanizing a cursed weapon, cursing a Mecha weapon, better-tier mutations).
 
 const MOD_ID: = "Local-CurseCombos"
 const MOD_DIR: = "res://mods-unpacked/Local-CurseCombos/"
@@ -42,33 +42,85 @@ func _init() -> void:
 
 # translations/curse_combos.csv: first column is the key, the header row names the locales.
 # Loaded at runtime so the CSV can be edited without the Godot editor.
+# The file is read in one go: looping on File.eof_reached() hangs the game when a read from the mod zip
+# fails (the flag then keeps flipping), e.g. while Steam is replacing the zip during an update.
 func _load_translations() -> void:
 	var file: = File.new()
 	if file.open(MOD_DIR + "translations/curse_combos.csv", File.READ) != OK:
 		ModLoaderLog.error("Translations not found", MOD_ID)
 		return
+	var text: = file.get_as_text()
+	file.close()
 
-	var header: PoolStringArray = file.get_csv_line()
+	var rows: = _parse_csv(text)
+	if rows.size() < 2:
+		ModLoaderLog.error("Translations could not be read", MOD_ID)
+		return
+
+	var header: Array = rows[0]
 	var translations: = []
 	for column in range(1, header.size()):
 		var translation: = Translation.new()
 		translation.locale = header[column].strip_edges()
 		translations.append(translation)
 
-	while not file.eof_reached():
-		var row: PoolStringArray = file.get_csv_line()
+	for row_index in range(1, rows.size()):
+		var row: Array = rows[row_index]
 		if row.size() < 2 or row[0].strip_edges() == "":
 			continue
 		for column in range(1, min(row.size(), header.size())):
 			if row[column] != "":
 				translations[column - 1].add_message(row[0].strip_edges(), row[column])
 
-	file.close()
 	var locales: = []
 	for translation in translations:
 		TranslationServer.add_translation(translation)
 		locales.append("%s (%d)" % [translation.locale, translation.get_message_count()])
 	ModLoaderLog.info("Translations: %s" % PoolStringArray(locales).join(", "), MOD_ID)
+
+
+# Minimal CSV: commas separate fields, double quotes wrap fields that contain commas, quotes or line breaks,
+# "" inside quotes is a quote. One pass over the text, so it always ends.
+static func _parse_csv(text: String) -> Array:
+	var rows: = []
+	var row: = []
+	var field: = ""
+	var in_quotes: = false
+	var i: = 0
+	var length: = text.length()
+
+	while i < length:
+		var c: = text[i]
+		if in_quotes:
+			if c == "\"":
+				if i + 1 < length and text[i + 1] == "\"":
+					field += "\""
+					i += 1
+				else:
+					in_quotes = false
+			else:
+				field += c
+		elif c == "\"":
+			in_quotes = true
+		elif c == ",":
+			row.append(field)
+			field = ""
+		elif c == "\n" or c == "\r":
+			if c == "\r" and i + 1 < length and text[i + 1] == "\n":
+				i += 1
+			row.append(field)
+			rows.append(row)
+			row = []
+			field = ""
+		else:
+			field += c
+		i += 1
+
+	if field != "" or not row.empty():
+		row.append(field)
+		rows.append(row)
+
+	return rows
 
 
 func _ready() -> void:
@@ -133,7 +185,7 @@ func _on_config_changed(mod_id: String, option_id: String, new_value) -> void:
 
 
 func _describe() -> String:
-	return "curse+mutated=%s, curse+mechanised=%s, curse+mechanised+mutated=%s, shop combos=%s" % [
+	return "curse+mutated=%s, curse+Mecha=%s, curse+Mecha+mutated=%s, shop combos=%s" % [
 		allow_curse_mutated, allow_curse_meca, allow_triple, shop_rolls_combos
 	]
 

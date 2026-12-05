@@ -20,19 +20,19 @@ static func curse_mutated() -> bool:
 	return true if mod == null else bool(mod.allow_curse_mutated)
 
 
-# Weapons can be cursed and mechanised.
+# Weapons can be cursed and Mecha.
 static func curse_meca() -> bool:
 	var mod = _mod()
 	return true if mod == null else bool(mod.allow_curse_meca)
 
 
-# Weapons that are cursed and mechanised can also be mutated.
+# Weapons that are cursed and Mecha can also be mutated.
 static func triple() -> bool:
 	var mod = _mod()
 	return false if mod == null else bool(mod.allow_triple)
 
 
-# The shop may roll weapons that are cursed and mechanised in one go.
+# The shop may roll cursed Mecha weapons in one go.
 static func shop_combos() -> bool:
 	var mod = _mod()
 	return false if mod == null else bool(mod.shop_rolls_combos)

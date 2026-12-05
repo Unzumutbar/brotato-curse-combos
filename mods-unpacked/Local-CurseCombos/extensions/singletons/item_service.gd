@@ -16,7 +16,7 @@ func can_item_be_cursed(item: ItemParentData) -> bool:
 	if item.is_cursed or not (item.is_meca or item.is_mutant):
 		return .can_item_be_cursed(item)
 
-	# Mechanised + mutated only ever exists on top of a curse, so there is nothing to add here.
+	# Mecha + mutated only ever exists on top of a curse, so there is nothing to add here.
 	if item.is_meca and item.is_mutant:
 		return false
 
@@ -26,7 +26,7 @@ func can_item_be_cursed(item: ItemParentData) -> bool:
 	return CCM_Settings.curse_mutated()
 
 
-# Vanilla: cursed and mechanised gear can't be mutated (already mutated items can, again).
+# Vanilla: cursed and Mecha gear can't be mutated (already mutated items can, again).
 func can_item_be_mutated(item: ItemParentData) -> bool:
 	if .can_item_be_mutated(item):
 		return true
@@ -57,7 +57,7 @@ func _ccm_passes_vanilla_mutation_check(item: ItemParentData) -> bool:
 	return result
 
 
-# Vanilla: cursed and mutated weapons can't be mechanised.
+# Vanilla: cursed and mutated weapons can't become Mecha.
 func can_weapon_be_mechanized(weapon) -> bool:
 	if .can_weapon_be_mechanized(weapon):
 		return true
@@ -65,7 +65,7 @@ func can_weapon_be_mechanized(weapon) -> bool:
 	if not weapon is WeaponData or not weapon.is_cursed:
 		return false
 
-	# Cursed + mechanised + mutated weapons may keep upgrading their mechanisation.
+	# Cursed + Mecha + mutated weapons may keep upgrading their Mecha upgrades.
 	if weapon.is_mutant:
 		return CCM_Settings.triple() and weapon.is_meca
 
@@ -82,7 +82,7 @@ func get_flavor(item: ItemParentData) -> int:
 
 
 # Two weapons can combine when one is plain, or when one's flavours are a subset of the other's
-# (cursed + cursed&mechanised is fine, cursed + mechanised stays forbidden like in vanilla).
+# (cursed + cursed&Mecha is fine, cursed + Mecha stays forbidden like in vanilla).
 func are_flavors_compatible(a: int, b: int) -> bool:
 	if a < CCM_COMBO_FLAVOR and b < CCM_COMBO_FLAVOR:
 		return .are_flavors_compatible(a, b)
@@ -97,7 +97,7 @@ func are_flavors_compatible(a: int, b: int) -> bool:
 	return shared == flags_a or shared == flags_b
 
 
-# Vanilla upgrades a combined weapon by one flavour only (curse wins), which would drop the mechanisation.
+# Vanilla upgrades a combined weapon by one flavour only (curse wins), which would drop the Mecha upgrades.
 # Combos get the curse upgrade first and the meca upgrade on top, so meca power, parts, rank and the chosen
 # modules are carried over and the curse is not applied twice to the modules.
 func get_combined_weapon(weapon_data: WeaponData, other_weapon, player_index: int) -> WeaponData:
@@ -117,7 +117,7 @@ func get_combined_weapon(weapon_data: WeaponData, other_weapon, player_index: in
 	return result
 
 
-# Vanilla stops after the first DLC changed a shop item, so the shop never offers a cursed mechanised weapon.
+# Vanilla stops after the first DLC changed a shop item, so the shop never offers a cursed Mecha weapon.
 func apply_item_effect_modifications(item: ItemParentData, player_index: int) -> ItemParentData:
 	if not (
 		CCM_Settings.shop_combos()
@@ -139,7 +139,7 @@ func apply_item_effect_modifications(item: ItemParentData, player_index: int) ->
 		var dlc_data = get_dlc_data_by_id(dlc_id)
 		if dlc_data == null:
 			continue
-		# Primal Dread's roll mechanises without asking, so check first.
+		# Primal Dread's roll mechanizes without asking, so check first.
 		if dlc_id == "primal_dread" and item.is_cursed and not can_weapon_be_mechanized(item):
 			continue
 		item = dlc_data.update_item_effects(item, player_index)

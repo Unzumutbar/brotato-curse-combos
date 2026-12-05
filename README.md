@@ -1,16 +1,16 @@
 # Curse Combos (Brotato mod)
 
-Brotato keeps its three item modifiers apart: a cursed item can't be mutated or mechanised, and a
-mutated or mechanised item can't be cursed. This mod lets them stack:
+Brotato keeps its three item modifiers apart: a cursed item can't be mutated or turned Mecha, and a
+mutated or Mecha item can't be cursed. This mod lets them stack:
 
 | Combination | Applies to | Default |
 |---|---|---|
 | Cursed + Mutated | items (mutation only ever targets items) | on |
-| Cursed + Mechanised | weapons (mechanising only ever targets weapons) | on |
-| Cursed + Mechanised + Mutated | weapons: mutation may also pick weapons that are cursed and mechanised | off |
-| Shop rolls Cursed + Mechanised weapons | the shop can offer such weapons directly | off |
+| Cursed + Mecha | weapons (only weapons can become Mecha) | on |
+| Cursed + Mecha + Mutated | weapons: mutation may also pick cursed Mecha weapons | off |
+| Shop rolls Cursed Mecha weapons | the shop can offer such weapons directly | off |
 
-Requires the **Abyssal Terrors** (curse) and **Primal Dread** (mutation, mechanising) DLCs.
+Requires the **Abyssal Terrors** (curse) and **Primal Dread** (mutation, Mecha) DLCs.
 Languages: English, Deutsch, 简体中文, 繁體中文, 日本語.
 
 ## What it changes
@@ -19,11 +19,11 @@ Languages: English, Deutsch, 简体中文, 繁體中文, 日本語.
   `can_weapon_be_mechanized`, each controlled by its own switch.
 - **Combining weapons:** vanilla upgrades a combined weapon by one modifier only (curse wins), which would drop
   meca power, parts and modules. Combos get the curse upgrade and then the meca upgrade on top. Weapons can
-  combine when one is plain or one's modifiers are a subset of the other's; cursed + mechanised stays
-  forbidden as in vanilla.
-- **Mechanising a cursed weapon:** vanilla rebuilds the stats from the plain base weapon, which would lose
+  combine when one is plain or one's modifiers are a subset of the other's; a cursed weapon still
+  can't combine with a Mecha weapon, as in vanilla.
+- **Mechanizing a cursed weapon:** vanilla rebuilds the stats from the plain base weapon, which would lose
   the curse bonus. The curse is applied again on top, using the weapon's curse strength.
-- **Cursing a mechanised weapon:** the meca parts counter (refunded when you dismantle) and the +1 Evolution
+- **Cursing a Mecha weapon:** the meca parts counter (refunded when you dismantle) and the +1 Evolution
   marker are not boosted by the curse.
 - **Better-tier mutation** of a cursed item: the new item is cursed too, at least as strongly.
 - **Mutating a weapon** (triple switch): the weapon keeps its slot. As with items, the mutation removes a
@@ -41,17 +41,15 @@ With [ModOptions](https://steamcommunity.com/sharedfiles/filedetails/?id=3598984
 
 ## Install
 
-Build the zip (or download it from a release, if there is one):
+- **Steam:** subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851379627).
+  The Steam mod loader only reads subscribed Workshop items and ignores the `mods` folder.
+- **GOG / Epic / non-Steam:** download `Local-CurseCombos.zip` from the
+  [latest release](https://github.com/Unzumutbar/brotato-curse-combos/releases/latest) (or build it with
+  `python build.py`) and put it into the `mods` folder next to `Brotato.exe`.
 
-```
-python build.py
-```
-
-- **GOG / Epic / non-Steam:** put `Local-CurseCombos.zip` into the `mods` folder next to `Brotato.exe`.
-- **Steam:** the mod loader only reads subscribed Workshop items and ignores the `mods` folder. Workaround:
-  copy the zip into the folder of any Workshop mod you're subscribed to, under
-  `Steam/steamapps/workshop/content/1942280/<item id>/`. The mod loader reads every zip in there. Steam may
-  delete it when that Workshop item updates or when you verify game files; copy it back if so.
+`workshop/upload.gd` publishes the Workshop item: build into `workshop/content/` with
+`python build.py workshop/content/Local-CurseCombos.zip`, then run from the game folder with `SteamAppId=1942280`:
+`GodotWorkshopUtility.exe --no-window -s <repo>/workshop/upload.gd` (logs to `workshop/upload.log`).
 
 `modloader.log` (in `%APPDATA%\Brotato\logs`) shows `Local-CurseCombos: All hooks active` when everything is
 hooked in.
