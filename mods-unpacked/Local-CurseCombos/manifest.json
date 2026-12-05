@@ -1,0 +1,18 @@
+{
+	"name": "CurseCombos",
+	"namespace": "Local",
+	"version_number": "1.1.0",
+	"description": "Lets items be cursed and mutated, weapons be cursed and mechanised, and (optional) weapons be cursed, mechanised and mutated at once.",
+	"website_url": "https://github.com/Unzumutbar/brotato-curse-combos",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": ["Local"],
+			"optional_dependencies": ["Oudstand-ModOptions"],
+			"incompatibilities": [],
+			"compatible_mod_loader_version": ["6.3.0"],
+			"compatible_game_version": ["1.2.0.6"],
+			"config_schema": {}
+		}
+	}
+}
