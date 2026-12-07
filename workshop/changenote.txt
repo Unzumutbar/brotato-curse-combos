@@ -1,1 +1,1 @@
-1.2.1: uses the game's term "Mecha" instead of "Mechanised" (English and German texts, preview image). Fixes a possible hang at startup while Steam updates the mod.
+1.2.2: with full weapon slots, the shop lets you buy a Mecha copy of a cursed weapon you own (or a cursed copy of a Mecha weapon) and combines them into a cursed Mecha weapon of the next tier. Needs the "Cursed + Mecha weapons" switch.

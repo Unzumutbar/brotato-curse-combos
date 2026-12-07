@@ -81,11 +81,12 @@ func get_flavor(item: ItemParentData) -> int:
 	return CCM_COMBO_FLAVOR | flags
 
 
-# Two weapons can combine when one is plain, or when one's flavours are a subset of the other's
-# (cursed + cursed&Mecha is fine, cursed + Mecha stays forbidden like in vanilla).
+# Two weapons can combine when one is plain, when one's flavours are a subset of the other's, or when the
+# combined weapon would be a combination that is switched on (cursed + Mecha gives a cursed Mecha weapon).
+# This also decides whether the shop lets you buy a weapon with full slots to combine it right away.
 func are_flavors_compatible(a: int, b: int) -> bool:
-	if a < CCM_COMBO_FLAVOR and b < CCM_COMBO_FLAVOR:
-		return .are_flavors_compatible(a, b)
+	if a < CCM_COMBO_FLAVOR and b < CCM_COMBO_FLAVOR and .are_flavors_compatible(a, b):
+		return true
 
 	var flags_a: = _ccm_flavor_flags(a)
 	var flags_b: = _ccm_flavor_flags(b)
@@ -94,14 +95,33 @@ func are_flavors_compatible(a: int, b: int) -> bool:
 		return true
 
 	var shared: int = flags_a & flags_b
-	return shared == flags_a or shared == flags_b
+	if shared == flags_a or shared == flags_b:
+		return true
+
+	return _ccm_is_combo_allowed(flags_a | flags_b)
+
+
+func _ccm_is_combo_allowed(flags: int) -> bool:
+	if flags == CCM_FLAG_CURSED | CCM_FLAG_MECA:
+		return CCM_Settings.curse_meca()
+	if flags == CCM_FLAG_CURSED | CCM_FLAG_MUTANT:
+		return CCM_Settings.curse_mutated()
+	if flags == CCM_FLAG_CURSED | CCM_FLAG_MECA | CCM_FLAG_MUTANT:
+		return CCM_Settings.curse_meca() and CCM_Settings.triple()
+
+	# Mecha + mutated without a curse never exists.
+	return false
 
 
 # Vanilla upgrades a combined weapon by one flavour only (curse wins), which would drop the Mecha upgrades.
 # Combos get the curse upgrade first and the meca upgrade on top, so meca power, parts, rank and the chosen
 # modules are carried over and the curse is not applied twice to the modules.
 func get_combined_weapon(weapon_data: WeaponData, other_weapon, player_index: int) -> WeaponData:
-	if not (_ccm_is_combo(weapon_data) or (other_weapon != null and _ccm_is_combo(other_weapon))):
+	var flags: = _ccm_flags(weapon_data)
+	if other_weapon != null:
+		flags |= _ccm_flags(other_weapon)
+	# Also when neither weapon is a combo on its own (cursed + Mecha): vanilla would drop the Mecha part.
+	if not _ccm_has_several_flags(flags):
 		return .get_combined_weapon(weapon_data, other_weapon, player_index)
 
 	var result: WeaponData = weapon_data.upgrades_into
@@ -173,7 +193,6 @@ func _ccm_flavor_flags(flavor: int) -> int:
 	return 0
 
 
-func _ccm_is_combo(item) -> bool:
-	var flags: = _ccm_flags(item)
+static func _ccm_has_several_flags(flags: int) -> bool:
 	# More than one bit set.
 	return flags != 0 and (flags & (flags - 1)) != 0

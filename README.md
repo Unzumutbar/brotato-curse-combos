@@ -19,8 +19,10 @@ Languages: English, Deutsch, 简体中文, 繁體中文, 日本語.
   `can_weapon_be_mechanized`, each controlled by its own switch.
 - **Combining weapons:** vanilla upgrades a combined weapon by one modifier only (curse wins), which would drop
   meca power, parts and modules. Combos get the curse upgrade and then the meca upgrade on top. Weapons can
-  combine when one is plain or one's modifiers are a subset of the other's; a cursed weapon still
-  can't combine with a Mecha weapon, as in vanilla.
+  combine when one is plain, when one's modifiers are a subset of the other's, or when the result is a
+  combination that is switched on: a cursed weapon and a Mecha weapon combine into a cursed Mecha weapon. So
+  with full weapon slots the shop lets you buy a Mecha copy of a cursed weapon you own (and the other way
+  round) and combines it right away.
 - **Mechanizing a cursed weapon:** vanilla rebuilds the stats from the plain base weapon, which would lose
   the curse bonus. The curse is applied again on top, using the weapon's curse strength.
 - **Cursing a Mecha weapon:** the meca parts counter (refunded when you dismantle) and the +1 Evolution
